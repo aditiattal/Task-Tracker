@@ -34,27 +34,42 @@ function renderTasks() {
         li.classList.add("draggable");
         li.draggable = true;
         li.dataset.index = index.toString();
-        if (task.completed) {
-            li.classList.add("completed");
-        }
         const taskText = document.createElement("span");
+        taskText.classList.add("task-text");
         taskText.textContent =
             task.text;
+        if (task.completed) {
+            taskText.classList.add("completed");
+        }
         const actions = document.createElement("div");
         actions.classList.add("actions");
         const completeBtn = document.createElement("button");
         completeBtn.textContent =
             task.completed
-                ? "Undo"
+                ? "Completed ✅"
                 : "Complete";
         completeBtn.addEventListener("click", (event) => {
             event.stopPropagation();
-            tasks[index].completed =
-                !tasks[index].completed;
+            if (!tasks[index].completed) {
+                tasks[index].completed = true;
+                saveTasks();
+                renderTasks();
+            }
+        });
+        const undoBtn = document.createElement("button");
+        undoBtn.classList.add("undo-btn");
+        undoBtn.textContent = "Undo";
+        undoBtn.style.display = task.completed
+            ? "inline-block"
+            : "none";
+        undoBtn.addEventListener("click", (event) => {
+            event.stopPropagation();
+            tasks[index].completed = false;
             saveTasks();
             renderTasks();
         });
         const deleteBtn = document.createElement("button");
+        deleteBtn.classList.add("delete-btn");
         deleteBtn.textContent =
             "Delete";
         deleteBtn.addEventListener("click", (event) => {
@@ -64,12 +79,14 @@ function renderTasks() {
             renderTasks();
         });
         actions.appendChild(completeBtn);
+        actions.appendChild(undoBtn);
         actions.appendChild(deleteBtn);
         li.appendChild(taskText);
         li.appendChild(actions);
         setupDragEvents(li);
         taskList.appendChild(li);
     });
+    updateStats();
 }
 function setupDragEvents(li) {
     li.addEventListener("dragstart", () => {
@@ -84,6 +101,9 @@ function setupDragEvents(li) {
     li.addEventListener("dragover", (event) => {
         event.preventDefault();
         li.classList.add("drag-over");
+    });
+    li.addEventListener("dragleave", () => {
+        li.classList.remove("drag-over");
     });
     li.addEventListener("drop", () => {
         li.classList.remove("drag-over");
@@ -124,5 +144,11 @@ function setupTouchEvents(li) {
 }
 function saveTasks() {
     localStorage.setItem("tasks", JSON.stringify(tasks));
+}
+function updateStats() {
+    const totalTasks = document.getElementById("totalTasks");
+    const completedTasks = document.getElementById("completedTasks");
+    totalTasks.textContent = tasks.length.toString();
+    completedTasks.textContent = tasks.filter(task => task.completed).length.toString();
 }
 //# sourceMappingURL=app.js.map

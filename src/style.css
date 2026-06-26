@@ -1,39 +1,39 @@
 body {
     font-family: Arial, sans-serif;
-    background-color: #f4f4f4;
- 
+    background: linear-gradient(135deg, #74ebd5, #9face6);
+    min-height: 100vh;
     display: flex;
     justify-content: center;
- 
-    margin-top: 50px;
+    align-items: center;
 }
  
 .container {
-    width: 500px;
+    width: 650px;
     background: white;
  
-    padding: 20px;
+    padding: 25px;
  
-    border-radius: 10px;
+    border-radius: 15px;
  
-    box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+    box-shadow: 0px 15px 35px rgba(0,0,0,0.15);
 }
  
 h1 {
-    text-align: center;
+    color: #3f51b5;
+    margin-bottom:20px;
 }
  
 .input-section {
     display: flex;
-    gap: 10px;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
 }
  
 input {
     flex: 1;
- 
-    padding: 10px;
- 
-    font-size: 16px;
+    height: 45px;
+    font-size: 18px;
 }
  
 button {
@@ -41,44 +41,104 @@ button {
  
     cursor: pointer;
 }
+
+#addTaskBtn{
+    width: 120px;
+    height: 48px;
+}
+
+#addTaskBtn:hover{
+    background: #283593;
+}
  
 ul {
     padding: 0;
 }
  
 li {
-    list-style: none;
- 
-    margin-top: 10px;
- 
-    background: #eeeeee;
- 
-    padding: 10px;
- 
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 20px;
+}
+
+li:hover{
+    transform:translateY(-2px);
+    box-shadow: 0 5px 12px rgba(0,0,0,0.15);
 }
  
 .completed {
+    color: #28a745;
+    font-weight: bold;
     text-decoration: line-through;
-    color: green;
 }
- 
+
+.undo-btn{
+    background: #ff9800;
+    color: white;
+    border: none;
+    border-radius: 6px;
+}
+
+.delete-btn{
+    background: #e74c3c;
+    color: white;
+    border: none;
+    border-radius: 6px;
+}
+
 .actions {
     display: flex;
-    gap: 5px;
+    align-items: center;
+    gap: 10px;
+    margin-left: auto;
+    flex-shrink: 0;
 }
 
 .draggable {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 15px;
+    margin-bottom: 12px;
+    background: white;
+    border-radius: 8px;
     cursor: grab;
-    user-select: none;
+    
 }
 
 .dragging {
-    opacity: 0.5;
+    cursor: grabbing;
+    transform: scale(1.02);
+    opacity: 0.75;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
 }
 
 .drag-over {
-    border-top: 3px solid blue;
+    border: 3px dashed #3f51b5;
+    background: #e8f0fe;
+}
+
+.task-text{
+    flex:1;
+    font-size: 24px;
+    font-weight: 600;
+    color: #1f4f9d;
+
+    word-break: break-word;
+    overflow-wrap: anywhere;
+    margin-right: 25px;
+
+    min-width: 250px;
+}
+
+.stats{
+    display: flex;
+    justify-content: space-between;
+    margin: 15px 0;
+    padding: 12px;
+    background: #eef5ff;
+    border-radius: 8px;
+    font-weight: bold;
+    color:#0d6efd;
 }

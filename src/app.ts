@@ -26,11 +26,12 @@ taskInput.addEventListener("keydown", (event: KeyboardEvent) => {
     if (event.key === "Enter") {
         addTask();
     }
-});
+}
+);
  
 function addTask(): void {
  
-    const taskText: string =
+    const taskText =
         taskInput.value.trim();
  
     if (taskText === "") {
@@ -65,17 +66,19 @@ function renderTasks(): void {
 
         li.classList.add("draggable");
         li.draggable = true;
-        li.dataset.index = index.toString();    
- 
-        if (task.completed) {
-            li.classList.add("completed");
-        }
- 
+        li.dataset.index = index.toString(); 
+        
         const taskText =
             document.createElement("span");
+            taskText.classList.add("task-text");
  
         taskText.textContent =
             task.text;
+ 
+ 
+        if (task.completed) {taskText.classList.add("completed");
+        }
+ 
  
         const actions =
             document.createElement("div");
@@ -87,24 +90,43 @@ function renderTasks(): void {
  
         completeBtn.textContent =
            task.completed
-           ? "Undo"
+           ? "Completed ✅"
            : "Complete";
  
+
  
         completeBtn.addEventListener("click", (event) => {
 
             event.stopPropagation();
- 
-            tasks[index].completed =
-                !tasks[index].completed;
- 
-            saveTasks();
+
+            if (!tasks[index].completed){
+                tasks[index].completed = true;
+                saveTasks();
  
             renderTasks();
+    
+            }
         });
+
+        const undoBtn = document.createElement("button");
+        undoBtn.classList.add("undo-btn");
+        undoBtn.textContent = "Undo";
+
+        undoBtn.style.display = task.completed
+        ? "inline-block"
+        : "none";
+
+        undoBtn.addEventListener("click",(event) => {
+            event.stopPropagation();
+            tasks[index].completed=false;
+            saveTasks();
+            renderTasks();
+        });    
  
         const deleteBtn =
             document.createElement("button");
+
+            deleteBtn.classList.add("delete-btn");
  
         deleteBtn.textContent =
             "Delete";
@@ -121,6 +143,7 @@ function renderTasks(): void {
         });
  
         actions.appendChild(completeBtn);
+        actions.appendChild(undoBtn);
         actions.appendChild(deleteBtn);
  
         li.appendChild(taskText);
@@ -130,6 +153,7 @@ function renderTasks(): void {
  
         taskList.appendChild(li);
     });
+    updateStats();
 }
 
 function setupDragEvents(li: HTMLLIElement): void {
@@ -153,6 +177,10 @@ function setupDragEvents(li: HTMLLIElement): void {
         event.preventDefault();
 
         li.classList.add("drag-over");
+    });
+
+    li.addEventListener("dragleave", () => {
+        li.classList.remove("drag-over");
     });
 
     li.addEventListener("drop", () => {
@@ -207,12 +235,21 @@ function setupTouchEvents(li: HTMLLIElement): void {
 }
 
 
- 
 function saveTasks(): void {
  
     localStorage.setItem(
         "tasks",
         JSON.stringify(tasks)
 );
+
+}
+
+function updateStats(): void {
+   const totalTasks = document.getElementById("totalTasks") as HTMLElement;
+   const completedTasks = document.getElementById("completedTasks") as HTMLElement;
+
+   totalTasks.textContent = tasks.length.toString();
+
+   completedTasks.textContent = tasks.filter(task => task.completed).length.toString();
 
 }
